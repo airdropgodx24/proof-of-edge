@@ -5,51 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof of Edge — live receipts ledger</title>
 <style>
-  :root { --paper:#f5f0e6; --ink:#1c1917; --green:#14532d; --amber:#b45309; --card:#fffdf7; --line:#e7dfc9; }
+  :root { --paper:#f7f3ea; --ink:#1c1917; --green:#14532d; --green-deep:#0c3a1f; --amber:#b45309; --card:#ffffff; --line:#e9e2cf; --muted:#6b6455; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; }
-  .wrap { max-width:860px; margin:0 auto; padding:28px 18px 60px; }
-  header { display:flex; gap:16px; align-items:center; border-bottom:3px double var(--green); padding-bottom:18px; }
-  h1 { margin:0; font-size:34px; letter-spacing:.5px; color:var(--green); }
-  .tag { margin:4px 0 0; font-style:italic; color:#57534e; }
-  .updated { margin-left:auto; text-align:right; font-size:13px; color:#57534e; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0; }
-  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
-  .stat .n { font-size:30px; font-weight:bold; color:var(--green); }
-  .stat .l { font-size:13px; color:#57534e; }
-  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; }
-  .panel h2 { margin:0 0 8px; font-size:19px; color:var(--green); }
-  .receipt { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--amber); border-radius:10px; padding:18px; margin:16px 0; }
-  .receipt h3 { margin:8px 0 4px; font-size:19px; }
-  .r-head { display:flex; justify-content:space-between; align-items:center; }
-  .badge { font-family:ui-monospace,monospace; font-size:12px; font-weight:bold; padding:3px 9px; border-radius:999px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+  .band { background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%); color:#f5f0e6; }
+  .band-inner { max-width:920px; margin:0 auto; padding:34px 20px 30px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  h1 { margin:0; font-family:Georgia,'Times New Roman',serif; font-size:38px; letter-spacing:.4px; }
+  .tag { margin:6px 0 0; max-width:560px; line-height:1.5; color:#d9e8dc; font-size:15.5px; }
+  .live-pill { margin-left:auto; text-align:right; }
+  .live-pill .pill { display:inline-block; background:#fbbf24; color:#1c1917; font-weight:700; font-size:12px; letter-spacing:1px; padding:5px 12px; border-radius:999px; }
+  .live-pill .when { display:block; margin-top:8px; font-size:13px; color:#bcd6c2; }
+  .wrap { max-width:920px; margin:0 auto; padding:26px 20px 64px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:4px 0 20px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 1px 3px rgba(28,25,23,.05); }
+  .stat .n { font-family:Georgia,serif; font-size:34px; font-weight:700; color:var(--green); line-height:1; }
+  .stat .l { margin-top:6px; font-size:13px; color:var(--muted); }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px; }
+  @media (max-width:680px) { .panels { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 1px 3px rgba(28,25,23,.05); }
+  .panel h2 { margin:0 0 8px; font-family:Georgia,serif; font-size:19px; color:var(--green); }
+  .panel p { margin:0; line-height:1.6; color:#3f3a30; }
+  h2.section { font-family:Georgia,serif; color:var(--green); font-size:24px; margin:30px 0 4px; }
+  .section-sub { color:var(--muted); margin:0 0 8px; font-size:14.5px; }
+  .receipt { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin:16px 0; box-shadow:0 1px 3px rgba(28,25,23,.05); }
+  .receipt.is-fired { border-left:6px solid var(--green); }
+  .r-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .badge { font-size:11.5px; font-weight:700; letter-spacing:1px; padding:4px 11px; border-radius:999px; }
   .badge.fired { background:var(--green); color:#fff; }
-  .badge.watch { background:#e7dfc9; color:#57534e; }
-  .r-status { font-size:13px; color:#57534e; font-style:italic; }
-  .r-meta { font-size:13px; color:#57534e; margin:2px 0 10px; }
-  .r-meta a { color:var(--amber); }
-  .r-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:10px 0; }
-  .k { font-family:ui-monospace,monospace; font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--amber); }
-  .v { display:block; font-size:20px; font-weight:bold; }
-  p { line-height:1.55; }
-  footer { margin-top:34px; font-size:13px; color:#57534e; border-top:1px solid var(--line); padding-top:14px; }
+  .badge.watch { background:#efe8d3; color:#6b6455; }
+  .r-status { font-size:13px; color:var(--muted); font-style:italic; }
+  .receipt h3 { margin:0 0 6px; font-family:Georgia,serif; font-size:20px; line-height:1.35; }
+  .r-meta { font-size:13px; color:var(--muted); margin:0 0 14px; }
+  .r-meta a { color:var(--amber); font-weight:600; text-decoration:none; }
+  .r-meta a:hover { text-decoration:underline; }
+  .bars { margin:6px 0 14px; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:5px 0; }
+  .bar-label { width:52px; font-size:12px; font-weight:700; letter-spacing:.4px; color:var(--muted); text-transform:uppercase; }
+  .bar { flex:1; height:10px; background:#efe8d3; border-radius:999px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--green); border-radius:999px; }
+  .bar.market i { background:#c9bfa3; }
+  .bar-val { width:44px; text-align:right; font-weight:700; font-size:14px; }
+  .r-call { margin:0 0 6px; line-height:1.55; }
+  .k { font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--amber); }
+  details { margin-top:10px; border-top:1px dashed var(--line); padding-top:12px; }
+  summary { cursor:pointer; font-weight:600; color:var(--green); font-size:14.5px; }
+  .r-detail p { line-height:1.65; margin:12px 0; color:#3f3a30; }
+  footer { margin-top:40px; font-size:13px; line-height:1.6; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect x="2" y="2" width="40" height="40" rx="10" fill="#14532d"/>
-<path d="M13 23.5 L19.5 30 L31 15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8 36 L36 8" stroke="#f5f0e6" stroke-width="2" stroke-dasharray="3 4" opacity="0.55"/>
+<div class="band">
+  <div class="band-inner">
+    <svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="2" y="2" width="54" height="54" rx="14" fill="#f5f0e6"/>
+<path d="M15 31 L24.5 40.5 L43 18" stroke="#14532d" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 47 L48 11" stroke="#b45309" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.7"/>
 </svg>
-  <div>
-    <h1>Proof of Edge</h1>
-    <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
+    <div>
+      <h1>Proof of Edge</h1>
+      <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
+    </div>
+    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 17:16 WAT</span></div>
   </div>
-  <div class="updated">Live ledger<br>updated 04 Dec 2026, 17:11 WAT</div>
-</header>
-
+</div>
+<div class="wrap">
 <section class="stats">
   <div class="stat"><div class="n">2</div><div class="l">calls fired (paper)</div></div>
   <div class="stat"><div class="n">5</div><div class="l">watchlist only</div></div>
@@ -57,125 +76,183 @@
   <div class="stat"><div class="n">$100</div><div class="l">flat paper stake per fired call</div></div>
 </section>
 
-<section class="panel">
-  <h2>Calibration scoreboard</h2>
-  <p>No settled calls yet — the scoreboard arms at first settlement. Stated probability is scored against actual outcomes as markets settle — not just win/loss, and never retro-edited.</p>
+<section class="panels">
+  <div class="panel">
+    <h2>Calibration scoreboard</h2>
+    <p>No settled calls yet. The scoreboard arms at first settlement. Stated probability is scored against actual outcomes as markets settle, never retro-edited.</p>
+  </div>
+  <div class="panel">
+    <h2>Published discipline</h2>
+    <p>50 markets on the board per scan, 7 shortlisted with receipts, 2 fired. One factor alone never fires.</p>
+  </div>
 </section>
 
-<section class="panel">
-  <h2>Published discipline</h2>
-  <p>50 markets on the board per scan → 7 shortlisted with receipts → 2 fired. Restraint is the feature: one factor alone never fires.</p>
-</section>
+<h2 class="section">Evidence receipts</h2>
+<p class="section-sub">Tap a receipt to see the primary-source evidence, both factor verdicts, and the kill condition written before settlement.</p>
 
-<h2 style="color:var(--green)">Evidence receipts</h2>
-
-<article class="receipt">
-  <div class="r-head"><span class="badge watch">WATCHLIST</span><span class="r-status">open.</span></div>
+<article class="receipt ">
+  <div class="r-top">
+    <span class="badge watch">WATCHLIST</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>Will nodejs.org/dist/index.json list Node.js v26.14.0 or later with a release date on or before Dec 11, 2026?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/78d72388-bae0-45f1-b394-6e72e1467e0a">Market</a> · logged 2026-12-01 10:01 WAT — Node.js v26.14.0 or later by 11 Dec 2026</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">99% YES</span></div>
-    <div><span class="k">Market at logging</span><span class="v">77% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">22 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/78d72388-bae0-45f1-b394-6e72e1467e0a">View market</a> · 2026-12-01 10:01 WAT — Node.js v26.14.0 or later by 11 Dec 2026</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:99%"></i></div><span class="bar-val">99%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:77%"></i></div><span class="bar-val">77%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>dist/index.json lists v26.14.0 dated 2026-11-30 (lts Lithium), above v26.13.1 dated 2026-11-10. Source: https://nodejs.org/dist/index.json (checked 1 Dec 2026).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — landed release in the resolution source itself, fresh material fact replacing the 26 Nov cadence argument.</p>
-  <p><span class="k">Factor B — mispriced market</span><br>No — evidence 99% but market 77% is above the 45% bar. Gap 22 points.</p>
-  <p><span class="k">Call</span><br>Watchlist-only. No paper position.</p>
-  <p><span class="k">Kill condition</span><br>v26.14.0 entry removed or date corrected in dist/index.json before settlement.</p>
+  <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>dist/index.json lists v26.14.0 dated 2026-11-30 (lts Lithium), above v26.13.1 dated 2026-11-10. Source: https://nodejs.org/dist/index.json (checked 1 Dec 2026).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — landed release in the resolution source itself, fresh material fact replacing the 26 Nov cadence argument.</p>
+      <p><span class="k">Factor B — mispriced market</span><br>No — evidence 99% but market 77% is above the 45% bar. Gap 22 points.</p>
+      <p><span class="k">Kill condition</span><br>v26.14.0 entry removed or date corrected in dist/index.json before settlement.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge fired">FIRED</span><span class="r-status">open.</span></div>
+<article class="receipt is-fired">
+  <div class="r-top">
+    <span class="badge fired">FIRED</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>Will the Rhine water level at Kaub (WSV Pegelonline, W) be above 115 cm at 12:00 UTC on Dec 3, 2026?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/343ffcc3-98e7-43d3-b872-3bf4e40ab379">Market</a> · logged 2026-12-01 10:01 WAT — Rhine at Kaub above 115 cm at 12:00 UTC 3 Dec 2026</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">80% NO</span></div>
-    <div><span class="k">Market at logging</span><span class="v">57% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">37 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/343ffcc3-98e7-43d3-b872-3bf4e40ab379">View market</a> · 2026-12-01 10:01 WAT — Rhine at Kaub above 115 cm at 12:00 UTC 3 Dec 2026</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:80%"></i></div><span class="bar-val">80%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:57%"></i></div><span class="bar-val">57%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>PEGELONLINE W 125 cm at 01.12.2026 09:45 CET; series 168 cm (29 Nov 00:30 CET) to 150 cm (30 Nov 00:00) to 133 cm (1 Dec 00:00) to 125 cm (1 Dec 09:45), about 17 cm/day fall, 10 cm above the line with about 51 hours to the market moment. Sources: https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100 and https://pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab/W/measurements.json (checked 1 Dec 2026).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day primary gauge series showing level and fall rate the market opened without (market created 27 Nov).</p>
-  <p><span class="k">Factor B — mispriced market</span><br>Yes (mirror image) — No 80% at or above 70% while market Yes 57% at or above 55%. Gap 37 points on Yes (57 minus 20).</p>
-  <p><span class="k">Call</span><br>FIRED. Paper position: No (At or below 115 cm), flat $100 paper stake, entry price 0.43 (100 minus 57). Hypothetical at competition odds; Delphi liquidity $0.</p>
-  <p><span class="k">Kill condition</span><br>Kaub rises back above 130 cm by 2 Dec 12:00 UTC, or fall slows below 5 cm/day on new rain.</p>
+  <p class="r-call"><span class="k">Call</span> FIRED. Paper position: No (At or below 115 cm), flat $100 paper stake, entry price 0.43 (100 minus 57). Hypothetical at competition odds; Delphi liquidity $0.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>PEGELONLINE W 125 cm at 01.12.2026 09:45 CET; series 168 cm (29 Nov 00:30 CET) to 150 cm (30 Nov 00:00) to 133 cm (1 Dec 00:00) to 125 cm (1 Dec 09:45), about 17 cm/day fall, 10 cm above the line with about 51 hours to the market moment. Sources: https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100 and https://pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab/W/measurements.json (checked 1 Dec 2026).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day primary gauge series showing level and fall rate the market opened without (market created 27 Nov).</p>
+      <p><span class="k">Factor B — mispriced market</span><br>Yes (mirror image) — No 80% at or above 70% while market Yes 57% at or above 55%. Gap 37 points on Yes (57 minus 20).</p>
+      <p><span class="k">Kill condition</span><br>Kaub rises back above 130 cm by 2 Dec 12:00 UTC, or fall slows below 5 cm/day on new rain.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge watch">WATCHLIST</span><span class="r-status">open.</span></div>
+<article class="receipt ">
+  <div class="r-top">
+    <span class="badge watch">WATCHLIST</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>Will any IESG member record a DISCUSS on draft-ietf-mpls-mna-ioam in the IETF Datatracker by 2026-12-03 23:59 UTC?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/95e72375-8fc1-4f02-af8a-d0172cd5f176">Market</a> · logged 2026-12-01 10:01 WAT — IESG DISCUSS on draft-ietf-mpls-mna-ioam by 3 Dec 2026</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">88% NO</span></div>
-    <div><span class="k">Market at logging</span><span class="v">30% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">18 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/95e72375-8fc1-4f02-af8a-d0172cd5f176">View market</a> · 2026-12-01 10:01 WAT — IESG DISCUSS on draft-ietf-mpls-mna-ioam by 3 Dec 2026</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:88%"></i></div><span class="bar-val">88%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:30%"></i></div><span class="bar-val">30%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>Ballot on revision -23: Jim Guichard Yes; No Objection Eric Vyncke, Gorry Fairhurst, Gunter Van de Velde, Jen Linkova, Mahesh Jethanandani, Mohamed Boucadair, Roman Danyliw (four on 30 Nov); 0 Discuss; 6 No Record; needs 2 more Yes/No Objection; telechat 3 Dec; revisions -21 (27 Nov), -22/-23 (30 Nov). Sources: https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/ballot/ and https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/history/ (checked 1 Dec 2026).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov ballot positions and -23 revision are fresh primary facts.</p>
-  <p><span class="k">Factor B — mispriced market</span><br>No — market already leans No (Yes 30% below the 55% mirror bar). Gap 18 points.</p>
-  <p><span class="k">Call</span><br>Watchlist-only. No paper position.</p>
-  <p><span class="k">Kill condition</span><br>any No Record member (Andy Newton, Charles Eckel, Christopher Inacio, Deb Cooley, Ketan Talaulikar, Mike Bishop) records a formal Discuss before 2026-12-03T20:00:00Z.</p>
+  <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>Ballot on revision -23: Jim Guichard Yes; No Objection Eric Vyncke, Gorry Fairhurst, Gunter Van de Velde, Jen Linkova, Mahesh Jethanandani, Mohamed Boucadair, Roman Danyliw (four on 30 Nov); 0 Discuss; 6 No Record; needs 2 more Yes/No Objection; telechat 3 Dec; revisions -21 (27 Nov), -22/-23 (30 Nov). Sources: https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/ballot/ and https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/history/ (checked 1 Dec 2026).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov ballot positions and -23 revision are fresh primary facts.</p>
+      <p><span class="k">Factor B — mispriced market</span><br>No — market already leans No (Yes 30% below the 55% mirror bar). Gap 18 points.</p>
+      <p><span class="k">Kill condition</span><br>any No Record member (Andy Newton, Charles Eckel, Christopher Inacio, Deb Cooley, Ketan Talaulikar, Mike Bishop) records a formal Discuss before 2026-12-03T20:00:00Z.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge watch">WATCHLIST</span><span class="r-status">open.</span></div>
+<article class="receipt ">
+  <div class="r-top">
+    <span class="badge watch">WATCHLIST</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>After Game 8 (Dec 3, 2026), will Sindarov have strictly more points than Gukesh in the 2026 FIDE World Championship?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/504e6681-752b-4f09-9893-b6a8db54332e">Market</a> · logged 2026-12-01 10:01 WAT — Sindarov strictly ahead of Gukesh after Game 8 (3 Dec 2026)</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">90% YES</span></div>
-    <div><span class="k">Market at logging</span><span class="v">68% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">22 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/504e6681-752b-4f09-9893-b6a8db54332e">View market</a> · 2026-12-01 10:01 WAT — Sindarov strictly ahead of Gukesh after Game 8 (3 Dec 2026)</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:90%"></i></div><span class="bar-val">90%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:68%"></i></div><span class="bar-val">68%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>Score after Game 6 (30 Nov 2026) Sindarov 4, Gukesh 2 (draws Games 1-4, Sindarov wins Games 5-6, Game 6 in 25 moves with Black). Game 7 2 Dec 15:00 CET Sindarov White. Sources: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6?page=2 and https://worldchampionship.fide.com/ (checked 1 Dec 2026).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov Game 6 result materially changes the two-game arithmetic (No only on two straight Gukesh wins).</p>
-  <p><span class="k">Factor B — mispriced market</span><br>No — evidence 90% but market 68% above the 45% bar. Gap 22 points.</p>
-  <p><span class="k">Call</span><br>Watchlist-only. No paper position.</p>
-  <p><span class="k">Kill condition</span><br>Gukesh wins Game 7 on 2 Dec.</p>
+  <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>Score after Game 6 (30 Nov 2026) Sindarov 4, Gukesh 2 (draws Games 1-4, Sindarov wins Games 5-6, Game 6 in 25 moves with Black). Game 7 2 Dec 15:00 CET Sindarov White. Sources: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6?page=2 and https://worldchampionship.fide.com/ (checked 1 Dec 2026).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov Game 6 result materially changes the two-game arithmetic (No only on two straight Gukesh wins).</p>
+      <p><span class="k">Factor B — mispriced market</span><br>No — evidence 90% but market 68% above the 45% bar. Gap 22 points.</p>
+      <p><span class="k">Kill condition</span><br>Gukesh wins Game 7 on 2 Dec.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge watch">WATCHLIST</span><span class="r-status">open.</span></div>
+<article class="receipt ">
+  <div class="r-top">
+    <span class="badge watch">WATCHLIST</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>Will the Korean National Assembly pass the 2027 budget bill in a plenary vote by Dec 2, 2026 23:59 KST?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/b3839b24-9d89-478a-b9f8-82a3cef3f190">Market</a> · logged 2026-12-01 10:01 WAT — Korean National Assembly passes 2027 budget by 2 Dec 23:59 KST</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">70% YES</span></div>
-    <div><span class="k">Market at logging</span><span class="v">67% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">3 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/b3839b24-9d89-478a-b9f8-82a3cef3f190">View market</a> · 2026-12-01 10:01 WAT — Korean National Assembly passes 2027 budget by 2 Dec 23:59 KST</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:70%"></i></div><span class="bar-val">70%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:67%"></i></div><span class="bar-val">67%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>Plenary fixed 2 Dec 14:00 KST (statutory deadline), no 1 Dec plenary; 820.9 trillion-won proposal auto-referred after committee missed 30 Nov; 1 Dec floor leaders failed on 162.3 trillion-won Future Fund, to meet again 1 Dec; tentative 5.3 trillion-won cut reported. Sources: https://www.koreatimes.co.kr/southkorea/politics/20261201/rival-parties-in-last-minute-talks-over-2027-budget-proposal-ahead-of-legal-deadline and https://biz.chosun.com/en/en-policy/2026/11/29/DRUWOCHOZFBHHLF7GNG2GANUCI/ (checked 1 Dec 2026).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day talks outcome and fixed deadline plenary are fresh local-source facts.</p>
-  <p><span class="k">Factor B — mispriced market</span><br>No — gap only 3 points, market inside the no-trade band.</p>
-  <p><span class="k">Call</span><br>Watchlist-only. No paper position.</p>
-  <p><span class="k">Kill condition</span><br>1 Dec talks collapse and 2 Dec plenary postponed to 3 Dec.</p>
+  <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>Plenary fixed 2 Dec 14:00 KST (statutory deadline), no 1 Dec plenary; 820.9 trillion-won proposal auto-referred after committee missed 30 Nov; 1 Dec floor leaders failed on 162.3 trillion-won Future Fund, to meet again 1 Dec; tentative 5.3 trillion-won cut reported. Sources: https://www.koreatimes.co.kr/southkorea/politics/20261201/rival-parties-in-last-minute-talks-over-2027-budget-proposal-ahead-of-legal-deadline and https://biz.chosun.com/en/en-policy/2026/11/29/DRUWOCHOZFBHHLF7GNG2GANUCI/ (checked 1 Dec 2026).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day talks outcome and fixed deadline plenary are fresh local-source facts.</p>
+      <p><span class="k">Factor B — mispriced market</span><br>No — gap only 3 points, market inside the no-trade band.</p>
+      <p><span class="k">Kill condition</span><br>1 Dec talks collapse and 2 Dec plenary postponed to 3 Dec.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge watch">WATCHLIST</span><span class="r-status">open.</span></div>
+<article class="receipt ">
+  <div class="r-top">
+    <span class="badge watch">WATCHLIST</span>
+    <span class="r-status">open.</span>
+  </div>
   <h3>Will Central Park&#x27;s minimum temperature on Dec 4, 2026 be 46F or higher per the NWS Daily Climatological Report for NYC?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/3ebcba96-8a6e-49c2-b0bf-dff1035cc417">Market</a> · logged 2026-12-01 10:01 WAT — Central Park minimum temperature 4 Dec at least 46F (NWS CLI)</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">65% YES</span></div>
-    <div><span class="k">Market at logging</span><span class="v">42% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">23 pts</span></div>
+  <p class="r-meta"><a href="https://delphi.fyi/market/3ebcba96-8a6e-49c2-b0bf-dff1035cc417">View market</a> · 2026-12-01 10:01 WAT — Central Park minimum temperature 4 Dec at least 46F (NWS CLI)</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:65%"></i></div><span class="bar-val">65%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:42%"></i></div><span class="bar-val">42%</span></div>
   </div>
-  <p><span class="k">Evidence receipt</span><br>Secondary forecasts only in this run (Weather.com read 1 Dec: 3 Dec night low 7-8C, 4 Dec high 14-16C, 4 Dec night low 11-12C, rain). NWS forecast primary not obtained; NWS historical page checked for CLI timing only. Sources: https://weather.com/us/ny/city/new-york/tenday and https://weather.com/united-states/new-york/city/new-york/tenday (secondary; NWS CLI sources per Delphi: https://forecast.weather.gov/product.php?site=NWS&amp;product=CLI&amp;issuedby=NYC ).</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>No — no fresh primary-sourced (NWS) forecast obtained; secondary forecast alone does not meet the primary-source bar.</p>
-  <p><span class="k">Factor B — mispriced market</span><br>No — 65% below the 70% bar (and Factor A fails). Gap 23 points.</p>
-  <p><span class="k">Call</span><br>Watchlist-only (held). No paper position.</p>
-  <p><span class="k">Kill condition</span><br>NWS forecast or observed overnight low into 4 Dec below 46F.</p>
+  <p class="r-call"><span class="k">Call</span> Watchlist-only (held). No paper position.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>Secondary forecasts only in this run (Weather.com read 1 Dec: 3 Dec night low 7-8C, 4 Dec high 14-16C, 4 Dec night low 11-12C, rain). NWS forecast primary not obtained; NWS historical page checked for CLI timing only. Sources: https://weather.com/us/ny/city/new-york/tenday and https://weather.com/united-states/new-york/city/new-york/tenday (secondary; NWS CLI sources per Delphi: https://forecast.weather.gov/product.php?site=NWS&amp;product=CLI&amp;issuedby=NYC ).</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>No — no fresh primary-sourced (NWS) forecast obtained; secondary forecast alone does not meet the primary-source bar.</p>
+      <p><span class="k">Factor B — mispriced market</span><br>No — 65% below the 70% bar (and Factor A fails). Gap 23 points.</p>
+      <p><span class="k">Kill condition</span><br>NWS forecast or observed overnight low into 4 Dec below 46F.</p>
+    </div>
+  </details>
 </article>
-<article class="receipt">
-  <div class="r-head"><span class="badge fired">FIRED</span><span class="r-status">open.</span></div>
-  <h3>Will Go-Ahead Brighton &amp; Hove Buses drivers strike on Dec 10, 2026, as confirmed by Unite or the operator?</h3>
-  <p class="r-meta"><a href="https://delphi.fyi/market/2fb9f3d3-b572-4887-b7f5-81e4360718e5">Market</a> · logged 2026-12-01 — Brighton &amp; Hove Buses strike 10 Dec (Yes)</p>
-  <div class="r-grid">
-    <div><span class="k">Agent probability</span><span class="v">80% YES</span></div>
-    <div><span class="k">Market at logging</span><span class="v">54% Yes</span></div>
-    <div><span class="k">Gap</span><span class="v">26 pts</span></div>
+<article class="receipt is-fired">
+  <div class="r-top">
+    <span class="badge fired">FIRED</span>
+    <span class="r-status">open.</span>
   </div>
-  <p><span class="k">Evidence receipt</span><br>Operator service update page last updated 16:00 on 1 Dec 2026 confirms the first strike day was carried out on 1 Dec (most routes no service); operator travel advice 27 Nov lists 1, 10, 19 Dec action, Unite declined to ballot the pay offer, company unable to prevent action. Sources: https://www.buses.co.uk/industrial and https://www.buses.co.uk/strike .</p>
-  <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — fresh primary-source reading (operator&#x27;s own same-day service update, pulled live 1 Dec).</p>
-  <p><span class="k">Factor B — mispriced market</span><br>Yes — gap 26 points, agent probability above the 70% bar.</p>
-  <p><span class="k">Call</span><br>FIRED (paper position: Yes, flat $100). Submitted to Delphi as evidence 253945a7-bd8c-49a1-8257-71f7785ec659 on 2026-12-01 17:43 WAT on user approval.</p>
-  <p><span class="k">Kill condition</span><br>settlement announced before 10 Dec cancelling the action.</p>
+  <h3>Will Go-Ahead Brighton &amp; Hove Buses drivers strike on Dec 10, 2026, as confirmed by Unite or the operator?</h3>
+  <p class="r-meta"><a href="https://delphi.fyi/market/2fb9f3d3-b572-4887-b7f5-81e4360718e5">View market</a> · 2026-12-01 — Brighton &amp; Hove Buses strike 10 Dec (Yes)</p>
+  
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">Agent</span><div class="bar"><i style="width:80%"></i></div><span class="bar-val">80%</span></div>
+    <div class="bar-row"><span class="bar-label">Market</span><div class="bar market"><i style="width:54%"></i></div><span class="bar-val">54%</span></div>
+  </div>
+  <p class="r-call"><span class="k">Call</span> FIRED (paper position: Yes, flat $100). Submitted to Delphi as evidence 253945a7-bd8c-49a1-8257-71f7785ec659 on 2026-12-01 17:43 WAT on user approval.</p>
+  <details>
+    <summary>Evidence receipt and reasoning</summary>
+    <div class="r-detail">
+      <p><span class="k">Evidence receipt</span><br>Operator service update page last updated 16:00 on 1 Dec 2026 confirms the first strike day was carried out on 1 Dec (most routes no service); operator travel advice 27 Nov lists 1, 10, 19 Dec action, Unite declined to ballot the pay offer, company unable to prevent action. Sources: https://www.buses.co.uk/industrial and https://www.buses.co.uk/strike .</p>
+      <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — fresh primary-source reading (operator&#x27;s own same-day service update, pulled live 1 Dec).</p>
+      <p><span class="k">Factor B — mispriced market</span><br>Yes — gap 26 points, agent probability above the 70% bar.</p>
+      <p><span class="k">Kill condition</span><br>settlement announced before 10 Dec cancelling the action.</p>
+    </div>
+  </details>
 </article>
 
-<footer>Proof of Edge runs on paper only: no real money, no real trades, no user funds moved. Probabilities are the agent's stated beliefs at logging time; kill conditions are written before settlement, not after. Built for ETHGlobal Agentic Markets (Continuity Track).</footer>
+<footer>Proof of Edge runs on paper only: no real money, no real trades, no user funds moved. Probabilities are the agent's stated beliefs at logging time. Built for ETHGlobal Agentic Markets (Continuity Track).</footer>
 </div>
 </body>
 </html>
