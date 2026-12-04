@@ -73,8 +73,9 @@
     <div>
       <h1>Proof of Edge</h1>
       <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
+      <p class="tag" style="margin-top:10px; font-weight:700; color:#fbbf24;">No trades placed. No wallet connections. Every final decision stays with the trader.</p>
     </div>
-    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 18:06 WAT</span></div>
+    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 18:10 WAT</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -116,6 +117,19 @@
   <div class="step"><span class="sn">JUDGE</span><h3>4. Watch it settle</h3><p>When a market resolves, the receipt is marked correct or wrong from the primary resolution source, and fired calls update the paper PnL. Nothing is edited after the fact, so the record you see is the record the agent earned.</p></div>
 </div>
 <p class="howto-note"><strong>Why two factors?</strong> Evidence alone can be right but already priced in; a cheap price alone can just be a bad market. Requiring both is what keeps the agent from betting on noise. <strong>What is a kill condition?</strong> Each receipt states in advance what fact would prove the view wrong, so a call can be invalidated publicly instead of quietly forgotten.</p>
+</div></details>
+
+<details class="fold"><summary>How a trader uses this</summary><div class="fold-body">
+<p class="section-sub">Say you trade prediction markets and want to use this agent. Here is the whole routine, from opening the page to placing your own prediction.</p>
+<div class="howto">
+  <div class="step"><span class="sn">1</span><h3>Open the page</h3><p>The scoreboard at the top shows every call the agent has fired and how each one resolved. There is no hidden record: the same ledger sits in the public repository, and anyone can read it.</p></div>
+  <div class="step"><span class="sn">2</span><h3>Check today's fired calls</h3><p>A fired call means both factors passed: strong fresh evidence (70% or higher) and a market price at least 25 points away from that evidence. Each call shows the market, the direction, our assessed probability next to the market price, and the evidence behind it.</p></div>
+  <div class="step"><span class="sn">3</span><h3>Read the evidence receipt</h3><p>Every call carries the actual measurement, for example a river gauge reading with a timestamp, linked to its primary source. You can check the fact yourself instead of trusting the agent.</p></div>
+  <div class="step"><span class="sn">4</span><h3>Decide for yourself</h3><p>The agent publishes calls and grades itself in public. It never touches your money, never places a trade for you, and never asks you to connect a wallet. If a call convinces you, you open the market yourself (today Delphi; more venues later) and place your own prediction at the market price. The final decision is always yours.</p></div>
+  <div class="step"><span class="sn">5</span><h3>Watch the watchlist</h3><p>Markets that nearly fired sit on the watchlist with the blocking factor named. When readings move, a watchlist market can fire later. The Rhine example: fired on 1 Dec with a 37-point gap, blocked the next morning when the gap shrank to 17.</p></div>
+  <div class="step"><span class="sn">6</span><h3>After resolution, check the grade</h3><p>Each settlement is recorded against the primary resolution source and the scoreboard updates: total calls, settled, correct. The calibration record is the product's reputation, and nobody can quietly edit it.</p></div>
+</div>
+<p class="howto-note"><strong>One honest line:</strong> this is a signal and accountability tool, not a guarantee. A fired call can still lose; the scoreboard shows the real win rate. <strong>The selling point:</strong> Proof of Edge never makes trades and never asks for a wallet connection. It publishes evidence-backed calls with receipts and grades itself in public, so the trader keeps full control of every decision and every coin.</p>
 </div></details>
 
 <h2 class="section">Evidence receipts</h2>
