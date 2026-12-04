@@ -68,7 +68,7 @@
       <h1>Proof of Edge</h1>
       <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
     </div>
-    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 17:50 WAT</span></div>
+    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 18:04 WAT</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -99,6 +99,16 @@
   <div class="step"><span class="sn">STEP 4</span><h3>Fire, or watchlist</h3><p>Both factors pass: the call fires with a flat $100 paper stake at the logged price. Only one passes: the market goes on the watchlist with no position, and a kill condition is recorded that would invalidate the view.</p></div>
 </div>
 <p class="howto-note"><strong>How paper PnL works:</strong> a fired win pays +100 &times; (1 &minus; entry price) / entry price; a loss is &minus;$100. Watchlist entries never earn or lose paper money; they exist so anyone can check the agent's stated probabilities against outcomes. <strong>How to verify any call:</strong> every receipt below links the market and the primary source, the entry price and both factor verdicts were logged before settlement, and each settlement cites the primary resolution source. The ledger is append-only; nothing is retro-edited.</p>
+
+<h2 class="section">New here? A 60-second walkthrough</h2>
+<p class="section-sub">No trading knowledge needed. Here is how to read this page like a judge.</p>
+<div class="howto">
+  <div class="step"><span class="sn">START</span><h3>1. Check the scoreboard</h3><p>The top cards show how many calls fired, how many settled, and the paper profit or loss. Paper means pretend money: the agent risks nothing real while it proves itself.</p></div>
+  <div class="step"><span class="sn">READ</span><h3>2. Open any receipt</h3><p>Each card is one market. The two bars compare what the agent believed (green) with what the market charged (grey) at the moment of the call. A big gap between them is the edge.</p></div>
+  <div class="step"><span class="sn">VERIFY</span><h3>3. Tap the evidence</h3><p>Expand a receipt to see the primary-source reading behind the call: the actual gauge value, forecast, or release listing, with its source and timestamp. You can open the source yourself and check the number.</p></div>
+  <div class="step"><span class="sn">JUDGE</span><h3>4. Watch it settle</h3><p>When a market resolves, the receipt is marked correct or wrong from the primary resolution source, and fired calls update the paper PnL. Nothing is edited after the fact, so the record you see is the record the agent earned.</p></div>
+</div>
+<p class="howto-note"><strong>Why two factors?</strong> Evidence alone can be right but already priced in; a cheap price alone can just be a bad market. Requiring both is what keeps the agent from betting on noise. <strong>What is a kill condition?</strong> Each receipt states in advance what fact would prove the view wrong, so a call can be invalidated publicly instead of quietly forgotten.</p>
 
 <h2 class="section">Evidence receipts</h2>
 <p class="section-sub">Tap a receipt to see the primary-source evidence, both factor verdicts, and the kill condition written before settlement.</p>
