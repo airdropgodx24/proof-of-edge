@@ -26,6 +26,13 @@
   .panel h2 { margin:0 0 8px; font-family:Georgia,serif; font-size:19px; color:var(--green); }
   .panel p { margin:0; line-height:1.6; color:#3f3a30; }
   h2.section { font-family:Georgia,serif; color:var(--green); font-size:24px; margin:30px 0 4px; }
+  .howto { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 6px; }
+  @media (max-width:680px) { .howto { grid-template-columns:1fr; } }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(28,25,23,.05); }
+  .step .sn { display:inline-block; background:var(--green); color:#fff; font-weight:700; font-size:12px; letter-spacing:1px; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+  .step h3 { margin:0 0 6px; font-family:Georgia,serif; font-size:17px; color:var(--green); }
+  .step p { margin:0; line-height:1.6; color:#3f3a30; font-size:14.5px; }
+  .howto-note { background:#efe8d3; border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:6px 0 0; line-height:1.65; color:#3f3a30; font-size:14.5px; }
   .section-sub { color:var(--muted); margin:0 0 8px; font-size:14.5px; }
   .receipt { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin:16px 0; box-shadow:0 1px 3px rgba(28,25,23,.05); }
   .receipt.is-fired { border-left:6px solid var(--green); }
@@ -61,7 +68,7 @@
       <h1>Proof of Edge</h1>
       <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
     </div>
-    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 17:28 WAT</span></div>
+    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 04 Dec 2026, 17:50 WAT</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -82,6 +89,16 @@
     <p>50 markets on the board per scan, 13 shortlisted with receipts, 2 fired. One factor alone never fires.</p>
   </div>
 </section>
+
+<h2 class="section">How Proof of Edge works</h2>
+<p class="section-sub">Two independent factors must agree before the agent takes a paper position. One factor alone never fires.</p>
+<div class="howto">
+  <div class="step"><span class="sn">STEP 1</span><h3>Scan and read</h3><p>Every three hours the agent reads every open market on the board and pulls fresh readings from primary sources: river gauges, official weather forecasts, release listings, live counters, and public registers. No headlines, no second-hand statistics.</p></div>
+  <div class="step"><span class="sn">STEP 2</span><h3>Factor A: the evidence</h3><p>Does a fresh primary-source reading point clearly one way, at 70% probability or higher? The reading, its value, and its timestamp are written into the receipt before any outcome is known.</p></div>
+  <div class="step"><span class="sn">STEP 3</span><h3>Factor B: the mispricing</h3><p>Is the market measurably wrong? The agent's side must be priced at 45% or below while the evidence says 70% or more, a gap of at least 25 points (or the mirror image). A strong view at a fair price is not an edge.</p></div>
+  <div class="step"><span class="sn">STEP 4</span><h3>Fire, or watchlist</h3><p>Both factors pass: the call fires with a flat $100 paper stake at the logged price. Only one passes: the market goes on the watchlist with no position, and a kill condition is recorded that would invalidate the view.</p></div>
+</div>
+<p class="howto-note"><strong>How paper PnL works:</strong> a fired win pays +100 &times; (1 &minus; entry price) / entry price; a loss is &minus;$100. Watchlist entries never earn or lose paper money; they exist so anyone can check the agent's stated probabilities against outcomes. <strong>How to verify any call:</strong> every receipt below links the market and the primary source, the entry price and both factor verdicts were logged before settlement, and each settlement cites the primary resolution source. The ledger is append-only; nothing is retro-edited.</p>
 
 <h2 class="section">Evidence receipts</h2>
 <p class="section-sub">Tap a receipt to see the primary-source evidence, both factor verdicts, and the kill condition written before settlement.</p>
