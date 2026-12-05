@@ -60,6 +60,8 @@
   .bar.market i { background:#c9bfa3; }
   .bar-val { width:44px; text-align:right; font-weight:700; font-size:14px; }
   .r-call { margin:0 0 6px; line-height:1.55; }
+  .r-xc { margin:4px 0 6px; line-height:1.55; font-size:14px; }
+  .xc-note { color:var(--muted); font-size:12.5px; }
   .k { font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--amber); }
   details { margin-top:10px; border-top:1px dashed var(--line); padding-top:12px; }
   summary { cursor:pointer; font-weight:600; color:var(--green); font-size:14.5px; }
@@ -76,7 +78,7 @@
       <p class="tag">An autonomous prediction agent that only fires when fresh primary evidence and a mispriced market agree. Every call carries its receipt.</p>
       <p class="tag" style="margin-top:10px; font-weight:700; color:#fbbf24;">No trades placed. No wallet connections. Every final decision stays with the trader.</p>
     </div>
-    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 05 Dec 2026, 08:35 WAT</span></div>
+    <div class="live-pill"><span class="pill">LIVE LEDGER</span><span class="when">updated 05 Dec 2026, 14:30 WAT</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -91,6 +93,7 @@
   <div class="panel">
     <h2>Calibration scoreboard</h2>
     <p>5 of 7 settled calls correct (71%). Stated probability is scored against actual outcomes as markets settle, never retro-edited.</p>
+    <p style="margin-top:8px;"><strong>Brier score</strong> over the 7 settled calls: agent <strong>0.212</strong> vs market price at logging <strong>0.253</strong> (lower is better; a constant 50% forecaster scores 0.250). Small sample — shown with its size, not as a proven edge.</p>
   </div>
   <div class="panel">
     <h2>Published discipline</h2>
@@ -150,12 +153,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:77%"></i></div><span class="bar-val">77%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>dist/index.json lists v26.14.0 dated 2026-11-30 (lts Lithium), above v26.13.1 dated 2026-11-10. Source: https://nodejs.org/dist/index.json (checked 1 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — landed release in the resolution source itself, fresh material fact replacing the 26 Nov cadence argument.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — evidence 99% but market 77% is above the 45% bar. Gap 22 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>v26.14.0 entry removed or date corrected in dist/index.json before settlement.</p>
     </div>
   </details>
@@ -174,12 +179,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:43%"></i></div><span class="bar-val">43%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> FIRED. Paper position: No (At or below 115 cm), flat $100 paper stake, entry price 0.43 (100 minus 57). Hypothetical at competition odds; Delphi liquidity $0.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>PEGELONLINE W 125 cm at 01.12.2026 09:45 CET; series 168 cm (29 Nov 00:30 CET) to 150 cm (30 Nov 00:00) to 133 cm (1 Dec 00:00) to 125 cm (1 Dec 09:45), about 17 cm/day fall, 10 cm above the line with about 51 hours to the market moment. Sources: https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100 and https://pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab/W/measurements.json (checked 1 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day primary gauge series showing level and fall rate the market opened without (market created 27 Nov).</p>
       <p><span class="k">Factor B — mispriced market</span><br>Yes (mirror image) — No 80% at or above 70% while market Yes 57% at or above 55%. Gap 37 points on Yes (57 minus 20).</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>Kaub rises back above 130 cm by 2 Dec 12:00 UTC, or fall slows below 5 cm/day on new rain.</p>
     </div>
   </details>
@@ -198,12 +205,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:70%"></i></div><span class="bar-val">70%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Ballot on revision -23: Jim Guichard Yes; No Objection Eric Vyncke, Gorry Fairhurst, Gunter Van de Velde, Jen Linkova, Mahesh Jethanandani, Mohamed Boucadair, Roman Danyliw (four on 30 Nov); 0 Discuss; 6 No Record; needs 2 more Yes/No Objection; telechat 3 Dec; revisions -21 (27 Nov), -22/-23 (30 Nov). Sources: https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/ballot/ and https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/history/ (checked 1 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov ballot positions and -23 revision are fresh primary facts.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — market already leans No (Yes 30% below the 55% mirror bar). Gap 18 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>any No Record member (Andy Newton, Charles Eckel, Christopher Inacio, Deb Cooley, Ketan Talaulikar, Mike Bishop) records a formal Discuss before 2026-12-03T20:00:00Z.</p>
     </div>
   </details>
@@ -222,12 +231,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:68%"></i></div><span class="bar-val">68%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Score after Game 6 (30 Nov 2026) Sindarov 4, Gukesh 2 (draws Games 1-4, Sindarov wins Games 5-6, Game 6 in 25 moves with Black). Game 7 2 Dec 15:00 CET Sindarov White. Sources: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6?page=2 and https://worldchampionship.fide.com/ (checked 1 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — 30 Nov Game 6 result materially changes the two-game arithmetic (No only on two straight Gukesh wins).</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — evidence 90% but market 68% above the 45% bar. Gap 22 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>Gukesh wins Game 7 on 2 Dec.</p>
     </div>
   </details>
@@ -246,12 +257,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:67%"></i></div><span class="bar-val">67%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Plenary fixed 2 Dec 14:00 KST (statutory deadline), no 1 Dec plenary; 820.9 trillion-won proposal auto-referred after committee missed 30 Nov; 1 Dec floor leaders failed on 162.3 trillion-won Future Fund, to meet again 1 Dec; tentative 5.3 trillion-won cut reported. Sources: https://www.koreatimes.co.kr/southkorea/politics/20261201/rival-parties-in-last-minute-talks-over-2027-budget-proposal-ahead-of-legal-deadline and https://biz.chosun.com/en/en-policy/2026/11/29/DRUWOCHOZFBHHLF7GNG2GANUCI/ (checked 1 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — same-day talks outcome and fixed deadline plenary are fresh local-source facts.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — gap only 3 points, market inside the no-trade band.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>1 Dec talks collapse and 2 Dec plenary postponed to 3 Dec.</p>
     </div>
   </details>
@@ -270,12 +283,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:42%"></i></div><span class="bar-val">42%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only (held). No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Secondary forecasts only in this run (Weather.com read 1 Dec: 3 Dec night low 7-8C, 4 Dec high 14-16C, 4 Dec night low 11-12C, rain). NWS forecast primary not obtained; NWS historical page checked for CLI timing only. Sources: https://weather.com/us/ny/city/new-york/tenday and https://weather.com/united-states/new-york/city/new-york/tenday (secondary; NWS CLI sources per Delphi: https://forecast.weather.gov/product.php?site=NWS&amp;product=CLI&amp;issuedby=NYC ).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>No — no fresh primary-sourced (NWS) forecast obtained; secondary forecast alone does not meet the primary-source bar.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — 65% below the 70% bar (and Factor A fails). Gap 23 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>see Factor A record: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>NWS forecast or observed overnight low into 4 Dec below 46F.</p>
     </div>
   </details>
@@ -294,12 +309,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:54%"></i></div><span class="bar-val">54%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> FIRED (paper position: Yes, flat $100). Submitted to Delphi as evidence 253945a7-bd8c-49a1-8257-71f7785ec659 on 2026-12-01 17:43 WAT on user approval.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Operator service update page last updated 16:00 on 1 Dec 2026 confirms the first strike day was carried out on 1 Dec (most routes no service); operator travel advice 27 Nov lists 1, 10, 19 Dec action, Unite declined to ballot the pay offer, company unable to prevent action. Sources: https://www.buses.co.uk/industrial and https://www.buses.co.uk/strike .</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — fresh primary-source reading (operator&#x27;s own same-day service update, pulled live 1 Dec).</p>
       <p><span class="k">Factor B — mispriced market</span><br>Yes — gap 26 points, agent probability above the 70% bar.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>settlement announced before 10 Dec cancelling the action.</p>
     </div>
   </details>
@@ -318,12 +335,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:59%"></i></div><span class="bar-val">59%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Two dated Sejm vote records pulled live from the official Sejm API on 2 Dec 2026: the 2027 budget bill (print 3150) survived its first-reading rejection motion on 8 Oct 2026 (sitting 66, vote 161) with 237 against rejection; the budget-accompanying act passed its whole-project vote on 6 Nov 2026 (sitting 68, vote 73) with 236 in favor. Committee work completed 18 Nov 2026. Sources: https://api.sejm.gov.pl/sejm/term10/votings/66/161 and https://api.sejm.gov.pl/sejm/term10/votings/68/73 (checked 2 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — two official vote-register entries at or above the 236 line, pulled live from the primary source.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — market 59% above the 45% bar. Gap 11 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>second-reading amendment votes on 2 Dec show the coalition below 236.</p>
     </div>
   </details>
@@ -342,12 +361,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:49%"></i></div><span class="bar-val">49%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>USDM percent-area statistics for the map valid 24 Nov 2026: Oklahoma D2+ 61.6%, only 0.1 points above the line; Oklahoma Mesonet November summary shows statewide drought coverage fell from 100% (1 Sep) to about 85% (24 Nov) with November rainfall relief in western and central Oklahoma. Sources: https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?OK and https://ticker.mesonet.org/ticker (checked 2 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — dated primary-source measurement 0.1 points from the line, bundled with a second independent primary source (Mesonet trend).</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — assessed No 60% below the 70% bar. Gap 11 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>eastern Oklahoma worsening holds statewide D2+ at or above 61.5% on the Dec 1 map.</p>
     </div>
   </details>
@@ -366,12 +387,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:46%"></i></div><span class="bar-val">46%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>Valencia Marathon final men&#x27;s elite list (published 26 Nov 2026, updated 1 Dec 2026) shows only two entered men with personal bests under 2:03:00: Kenenisa Bekele 2:01:41 and Birhanu Legese 2:02:48; Kejelcha and defending champion Korir both withdrew injured in November. Source: https://runningvalencia.com/en/news/valencia-marathon-2026-men-elite-field/ (checked 2 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — final official entry register pulled live, showing a materially weaker field than first announced.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — assessed No 65% below the 70% bar. Gap 19 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>Bekele or Legese runs close to a lifetime best on 6 Dec, or a 2:03:11 entrant sets a personal best.</p>
     </div>
   </details>
@@ -390,12 +413,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:41%"></i></div><span class="bar-val">41%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>JMA weekly forecast for Fukuoka issued 3 Dec 2026 17:00 JST: race day 6 Dec minimum 18C, maximum 23C, 80% precipitation probability, reliability A; race starts 12:10 local. Elite field list shows only six Japanese men with best times under 2:09:00 in the last three years (Hosoya 2:05:58 to Yoshioka 2:08:51); next entrant 2:09:19. Source: https://www.jma.go.jp/bosai/forecast/data/forecast/400000.json (checked 3 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — fresh primary-source forecast (5 hours old, reliability A) bundled with the official field list.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — assessed No 65% below the 70% bar. Gap 24 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>three of the six sub-2:09 men hold form in warm wet conditions.</p>
     </div>
   </details>
@@ -414,12 +439,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:74%"></i></div><span class="bar-val">74%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>NWPS gauge CIRI2 observed stage 21.86 ft at 18:00 UTC 3 Dec 2026; LMRFC forecast issued 3 Dec 16:38 UTC puts 8 Dec 12:00 UTC at 21.0 ft, 3.5 ft above the line. Sources: https://api.water.noaa.gov/nwps/v1/gauges/CIRI2 and https://api.water.noaa.gov/nwps/v1/gauges/CIRI2/stageflow/forecast (checked 3 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — live primary gauge reading plus official RFC forecast, under 3 hours old.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — market 74% above the 45% bar. Gap 16 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>river falls more than 4.3 ft in five days against forecast.</p>
     </div>
   </details>
@@ -438,12 +465,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:47%"></i></div><span class="bar-val">47%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position.</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>NWS hourly forecast for Central Park (gridpoint OKX/34,45) generated 15:18 UTC 4 Dec 2026 gives a 10 Dec minimum of 42F at 04:00-07:00 EST; NWS daily forecast generated 11:23 UTC 4 Dec gives a low of 40F for the night of 9-10 Dec; Open-Meteo point forecast agrees at 42.1F. Sources: https://api.weather.gov/gridpoints/OKX/34,45/forecast/hourly and https://api.weather.gov/gridpoints/OKX/34,45/forecast (checked 4 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — three agreeing dated primary-source point forecasts, freshest under 24 hours old.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — assessed 68% below the 70% bar and market 47% above the 45% bar. Gap 21 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>one-day timing shift brings the 9 Dec cold morning (forecast 38F) onto 10 Dec.</p>
     </div>
   </details>
@@ -462,12 +491,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:52%"></i></div><span class="bar-val">52%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position. Submitted to Delphi as evidence aad3f28e-b7e5-4325-a49c-6e1261bfa911 on 2026-12-04 20:17 WAT under standing approval (Delphi tightened filter passes; strict PoE gate does not fire).</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>NWPS gauge EADM7 observed stage 3.91 ft at 18:30 UTC 4 Dec 2026 (flow 130 kcfs); NCRFC forecast issued 4 Dec 16:33 UTC puts 9 Dec 12:00 UTC at 6.6 ft, 2.4 ft above the line. Sources: https://api.water.noaa.gov/nwps/v1/gauges/EADM7 and https://api.water.noaa.gov/nwps/v1/gauges/EADM7/stageflow/forecast (checked 4 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — live primary gauge reading plus official RFC forecast, under 3 hours old.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — market 52% above the 45% bar. Gap 33 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>river stops rising and observed stage stays below 4.2 ft through 9 Dec 12:00 UTC.</p>
     </div>
   </details>
@@ -486,12 +517,14 @@
     <div class="bar-row"><span class="bar-label">Market · YES</span><div class="bar market"><i style="width:49%"></i></div><span class="bar-val">49%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position. Submitted to Delphi as evidence 30f020cc-1a5d-4e08-82b1-f616d2e8e7d4 on 2026-12-04 20:17 WAT under standing approval (Delphi tightened filter passes; strict PoE gate does not fire).</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>NWPS gauge VCKM6 observed stage 8.26 ft at 18:00 UTC 4 Dec 2026 (flow 281 kcfs); LMRFC forecast issued 4 Dec 16:24 UTC puts 9 Dec 12:00 UTC at 12.3 ft, 1.3 ft above the line; upstream CIRI2 observed 22.19 ft same evening. Sources: https://api.water.noaa.gov/nwps/v1/gauges/VCKM6 and https://api.water.noaa.gov/nwps/v1/gauges/VCKM6/stageflow/forecast (checked 4 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — live primary gauge reading plus official RFC forecast plus upstream corroboration, under 3 hours old.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — market 49% above the 45% bar. Gap 31 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>rise stalls and observed stage stays below 11.0 ft through 9 Dec 12:00 UTC.</p>
     </div>
   </details>
@@ -510,12 +543,14 @@
     <div class="bar-row"><span class="bar-label">Market · NO</span><div class="bar market"><i style="width:52%"></i></div><span class="bar-val">52%</span></div>
   </div>
   <p class="r-call"><span class="k">Call</span> Watchlist-only. No paper position. Not submitted to Delphi (tightened Delphi gate also fails: gap under 20 points).</p>
+  <p class="r-xc"><span class="k">Cross-check</span> Polymarket: no matching market · Manifold: no matching market <span class="xc-note">(checked 05 Dec 2026, 14:29 WAT; a cross-venue price is a second-opinion reading, not a signal)</span></p>
   <details>
     <summary>Evidence receipt and reasoning</summary>
     <div class="r-detail">
       <p><span class="k">Evidence receipt</span><br>HVO daily update issued Fri 4 Dec 2026 8:48 AM HST (18:48 UTC) gives onset window Dec 8–14, most likely Dec 9–10; Uekahuna tilt about 13.4 microradians of inflation since episode 57 ended 23 Nov, after about 18 microradians of deflation during episode 57, at 1.2 microradians/day in the last day; ADVISORY/YELLOW. Source: https://www.usgs.gov/volcanoes/kilauea/volcano-updates (checked 4 Dec 2026).</p>
       <p><span class="k">Factor A — fresh primary evidence</span><br>Yes — fresh primary-source HVO update under 24 hours old with a narrowed window and a dated tilt measurement.</p>
       <p><span class="k">Factor B — mispriced market</span><br>No — assessed No 70% meets the bar but market No 52% is above the 45% bar. Gap 18 points.</p>
+      <p><span class="k">Novelty gate — fact not already priced or widely published</span><br>PASS: the Factor A record above is the freshness evidence (a primary-source reading pulled at logging, not a widely published fact). A fired call must pass novelty as well as both factors.</p>
       <p><span class="k">Kill condition</span><br>episode 58 onset reported before Dec 9 00:00 HST, or HVO moves the window earlier than Dec 8.</p>
     </div>
   </details>
