@@ -24,23 +24,43 @@ def esc(s):
     return html.escape(str(s or ""))
 
 
-def _settlement(status, direction):
-    """(is_settled, outcome_yes_no_or_None, agent_correct_or_None) from a status line."""
+def _settlement(status, direction, agent_pct=None):
+    """(is_settled, outcome_yes_no_or_None, agent_correct_or_None) from a status line.
+
+    Correctness is derived from the numbers first: the agent's modal direction
+    is the side its Yes probability points to (over 50 Yes, under 50 No), scored
+    against the outcome. A "direction correct" label that contradicts the
+    entry's own numbers (Brighton Withdean: agent Yes 35-40%, outcome Yes)
+    must not inflate the scoreboard. The label is only a fallback when the
+    numbers are missing or exactly 50/50.
+    """
     import re as _re
     s = str(status or "")
     if "open" in s.lower():
         return False, None, None
     mo = _re.search(r"outcome (Yes|No)\b", s)
     outcome = mo.group(1).upper() if mo else None
-    low = s.lower()
-    if "direction correct" in low:
-        correct = True
-    elif "direction wrong" in low:
-        correct = False
-    elif outcome and (direction or "").upper() in ("YES", "NO"):
-        correct = outcome == (direction or "").upper()
-    else:
-        correct = None
+    correct = None
+    if outcome and agent_pct is not None:
+        try:
+            ay = float(agent_pct)
+        except (TypeError, ValueError):
+            ay = None
+        if ay is not None:
+            if (direction or "").upper() == "NO":
+                ay = 100 - ay
+            if ay > 50:
+                correct = (outcome == "YES")
+            elif ay < 50:
+                correct = (outcome == "NO")
+    if correct is None:
+        low = s.lower()
+        if "direction correct" in low:
+            correct = True
+        elif "direction wrong" in low:
+            correct = False
+        elif outcome and (direction or "").upper() in ("YES", "NO"):
+            correct = outcome == (direction or "").upper()
     return True, outcome, correct
 
 
@@ -56,7 +76,7 @@ def prob_bar(agent_pct, market_pct, direction=None, fired=True, status=""):
     # Both bars are shown for the agent's chosen side, so the gap reads at a glance.
     m_side = m if side != "NO" else 100 - m
     side_txt = f" · {side}" if side else ""
-    is_settled, outcome, correct = _settlement(status, direction)
+    is_settled, outcome, correct = _settlement(status, direction, agent_pct)
     if is_settled and outcome:
         verdict = ("agent called it right" if correct else
                    "agent called it wrong" if correct is False else "agent lean recorded")
@@ -151,12 +171,11 @@ def main():
 
     import re as _re
     def _correct(e):
-        s = str(e.get("status", "")).lower()
-        if "direction correct" in s:
-            return True
-        if "direction wrong" in s:
-            return False
-        return None
+        # Same numbers-first rule as _settlement: derive from the agent's own
+        # probabilities, fall back to the label only when they are missing.
+        _, _, correct = _settlement(e.get("status"), e.get("direction"),
+                                    e.get("agentProbabilityPct"))
+        return correct
 
     def _pnl(e):
         m = _re.search(r"paper pnl[:\s]*([+-]?)\$?([\d,]+(?:\.\d+)?)", str(e.get("status", "")), _re.I)
@@ -186,7 +205,8 @@ def main():
     cards = []
     for e in entries:
         is_fired = bool(e.get("fired"))
-        is_settled, outcome, correct = _settlement(e.get("status"), e.get("direction"))
+        is_settled, outcome, correct = _settlement(e.get("status"), e.get("direction"),
+                                                    e.get("agentProbabilityPct"))
         if is_fired and is_settled:
             badge = '<span class="badge fired">FIRED · SETTLED</span>'
         elif is_fired:
